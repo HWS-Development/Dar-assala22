@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Facebook, Instagram, Linkedin, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
+import { showPreferences } from "@hws/cookie-consent";
 
 const Footer = () => {
   const { t } = useTranslation();
@@ -136,9 +137,20 @@ const Footer = () => {
       {/* ================= BOTTOM ================= */}
       <div className="max-w-[1300px] mx-auto px-6 py-6 flex flex-col md:flex-row justify-between items-center gap-4">
 
-        <p className="text-sm text-[#666] text-center md:text-left">
-          {t("footer.copyright")}
-        </p>
+        <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-4 text-sm text-[#666]">
+          <p>{t("footer.copyright")}</p>
+          <a
+            href="#cookie-preferences"
+            aria-haspopup="dialog"
+            onClick={(event) => {
+              event.preventDefault();
+              showPreferences();
+            }}
+            className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-[#1a1a1a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+          >
+            {t("footer.cookieSettings")}
+          </a>
+        </div>
 
         <p className="text-sm text-[#666] text-center md:text-right">
           {t("footer.developer")}

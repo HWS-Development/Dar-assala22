@@ -6,6 +6,12 @@
 body {
   background-color: var(--static-background-base-main);
 }
+
+/* This site opens preferences from its own copyright row. Hide the shared
+   module's fallback footer to keep a single visible preferences link. */
+body > [data-hws-cookie-footer] {
+  display: none;
+}
 /* Hide scrollbar for Chrome, Safari and Opera */
 .scrollbar-hide::-webkit-scrollbar {
   display: none;

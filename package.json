@@ -19,6 +19,7 @@
     "vite": "^7.2.4"
   },
   "dependencies": {
+    "@hws/cookie-consent": "file:hws-cookie-consent-1.0.1.tgz",
     "clsx": "^2.1.1",
     "date-fns": "^4.1.0",
     "i18next": "^25.7.4",

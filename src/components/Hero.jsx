@@ -13,8 +13,9 @@ const Hero = () => {
 
   const MENU_PDFS = {
     leVerdoyant: {
-      fr: "https://nvskwcjdrrrcpyiadoxy.supabase.co/storage/v1/object/public/Riad%20Al%20Assala%20Fes/PDF/leVerdoyant/LE%20VERDOYANT%20(FR).pdf",
-      en: "https://nvskwcjdrrrcpyiadoxy.supabase.co/storage/v1/object/public/Riad%20Al%20Assala%20Fes/PDF/leVerdoyant/Le%20Verdoyant%20(EN).pdf",
+      // The client supplied one English menu, shared by the patio and rooftop.
+      fr: "/le-verdoyant-menu-en-2026-12.pdf",
+      en: "/le-verdoyant-menu-en-2026-12.pdf",
     },
     LeVerdoyantCoffeeShop: {
       fr: "https://nvskwcjdrrrcpyiadoxy.supabase.co/storage/v1/object/public/Riad%20Al%20Assala%20Fes/PDF/LeVerdoyantCoffeeShop/Menu%20Drinks%20FR.pdf",
@@ -37,7 +38,7 @@ const Hero = () => {
       bg: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1920&h=1080&fit=crop',
       cover: true,
     },
-    '/dining/leVerdoyant': {
+    '/dining/LeVerdoyant': {
       bg: 'https://nvskwcjdrrrcpyiadoxy.supabase.co/storage/v1/object/public/Riad%20Al%20Assala%20Fes/Images%20of%20the%20pages/Restaurant/_DSC1982-HDR.png',
       cta: {
         label: t('leVerdoyant.cta'),
@@ -115,7 +116,12 @@ const Hero = () => {
   
 
 
-let currentConfig = CONFIG[location.pathname];
+// React Router accepts either case; match hero settings the same way, including
+// legacy restaurant links and direct URLs with a trailing slash.
+const pathname = location.pathname.replace(/\/+$/, '').toLowerCase();
+let currentConfig = Object.entries(CONFIG).find(
+  ([path]) => path.toLowerCase() === pathname
+)?.[1];
 
 // 👉 DYNAMIC ROOM BACKGROUND
 if (!currentConfig && location.pathname.startsWith("/rooms/")) {
@@ -173,7 +179,7 @@ const pageConfig = {
 
 
      {/* Content */}
-      <div className="relative z-10 h-full flex flex-col items-center justify-center text-white">
+      <div className="absolute inset-0 z-10 flex flex-col items-center justify-center text-white">
 
         {/* Title + Stars */}
         {pageConfig.showTitle && (
@@ -232,8 +238,3 @@ const pageConfig = {
 };
 
 export default Hero;
-
-
-
-
-  

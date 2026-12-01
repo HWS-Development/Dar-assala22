@@ -264,7 +264,7 @@
   "leVerdoyant": {
     "title": "Le Verdoyant",
 
-    "cta": "Discover The Menu",
+    "cta": "Discover the menu (PDF in English)",
     
     "tags": [
       "Moroccan and international cuisine",
@@ -335,7 +335,7 @@
   "leVerdoyantRooftop": {
     "title": "Le Verdoyant Rooftop",
 
-    "cta": "Discover The Menu",
+    "cta": "Discover the menu (PDF in English)",
 
     "tags": [
       "Moroccan and international cuisine",
@@ -808,6 +808,7 @@
   },
   "footer": {
     "copyright": "© 2026 RIAD ALASSALA.",
+    "cookieSettings": "Cookie settings",
     "privacy": "PRIVACY",
     "terms": "TERMS",
     "contact": "Contact",
