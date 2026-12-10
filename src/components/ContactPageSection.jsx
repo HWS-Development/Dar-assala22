@@ -1,6 +1,7 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MapPin, Phone, Mail, MessageCircle } from 'lucide-react';
+import { submitContact } from '../utils/submitContact';
 
 const ContactPageSection = () => {
   const { t } = useTranslation();
@@ -28,6 +29,7 @@ const ContactPageSection = () => {
   // SUBMIT (EMAIL)
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (loading) return;
 
     // ✅ Validation champs obligatoires
     if (!formData.name || !formData.email || !formData.message) {
@@ -51,26 +53,16 @@ const ContactPageSection = () => {
     setLoading(true);
 
     try {
-      const response = await fetch(
-        "https://formsubmit.co/ajax/reservations@riadalassalafes.com", // 🔴  EMAIL
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify({
+      await submitContact({
             name: formData.name,
             email: formData.email,
+            _replyto: formData.email,
             phone: formData.phone,
             subject: formData.subject,
             message: formData.message,
             _subject: t("contact.page.form.subjectEmail"),
-          }),
-        }
-      );
+      });
 
-      if (response.ok) {
         setNotification({
           type: "success",
           message: t("contact.page.form.successMessage"),
@@ -83,9 +75,6 @@ const ContactPageSection = () => {
           subject: "",
           message: "",
         });
-      } else {
-        throw new Error();
-      }
     } catch (error) {
       setNotification({
         type: "error",
@@ -95,17 +84,6 @@ const ContactPageSection = () => {
       setLoading(false);
     }
   };
-
-  // ✅ Auto-hide notification
-  useEffect(() => {
-    if (notification) {
-      const timer = setTimeout(() => {
-        setNotification(null);
-      }, 3000);
-
-      return () => clearTimeout(timer);
-    }
-  }, [notification]);
 
   return (
     <div className="bg-[#fafafa] min-h-screen">
@@ -127,12 +105,13 @@ const ContactPageSection = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <label className="block text-xs uppercase tracking-wider text-neutral-700 mb-2">
+                <label htmlFor="contact-name" className="block text-xs uppercase tracking-wider text-neutral-700 mb-2">
                   {t('contact.page.form.name')} *
                 </label>
                 <input
                   type="text"
                   name="name"
+                  id="contact-name"
                   required
                   value={formData.name}
                   onChange={handleChange}
@@ -141,12 +120,13 @@ const ContactPageSection = () => {
               </div>
 
               <div>
-                <label className="block text-xs uppercase tracking-wider text-neutral-700 mb-2">
+                <label htmlFor="contact-email" className="block text-xs uppercase tracking-wider text-neutral-700 mb-2">
                   {t('contact.page.form.email')} *
                 </label>
                 <input
                   type="email"
                   name="email"
+                  id="contact-email"
                   required
                   value={formData.email}
                   onChange={handleChange}
@@ -157,12 +137,13 @@ const ContactPageSection = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <label className="block text-xs uppercase tracking-wider text-neutral-700 mb-2">
+                <label htmlFor="contact-phone" className="block text-xs uppercase tracking-wider text-neutral-700 mb-2">
                   {t('contact.page.form.phone')}
                 </label>
                 <input
                   type="tel"
                   name="phone"
+                  id="contact-phone"
                   value={formData.phone}
                   onChange={handleChange}
                   className="w-full px-4 py-3 border border-neutral-300 rounded bg-white"
@@ -170,12 +151,13 @@ const ContactPageSection = () => {
               </div>
 
               <div>
-                <label className="block text-xs uppercase tracking-wider text-neutral-700 mb-2">
+                <label htmlFor="contact-subject" className="block text-xs uppercase tracking-wider text-neutral-700 mb-2">
                   {t('contact.page.form.subject')}
                 </label>
                 <input
                   type="text"
                   name="subject"
+                  id="contact-subject"
                   value={formData.subject}
                   onChange={handleChange}
                   className="w-full px-4 py-3 border border-neutral-300 rounded bg-white"
@@ -184,11 +166,12 @@ const ContactPageSection = () => {
             </div>
 
             <div>
-              <label className="block text-xs uppercase tracking-wider text-neutral-700 mb-2">
+              <label htmlFor="contact-message" className="block text-xs uppercase tracking-wider text-neutral-700 mb-2">
                 {t('contact.page.form.message')} *
               </label>
               <textarea
                 name="message"
+                id="contact-message"
                 required
                 value={formData.message}
                 onChange={handleChange}
@@ -207,20 +190,16 @@ const ContactPageSection = () => {
               </button>
             </div>
 
-          </form>
+           </form>
+          {notification && (
+            <div role={notification.type === 'error' ? 'alert' : 'status'} className={`mt-6 border p-5 text-sm leading-relaxed ${notification.type === 'success' ? 'border-green-700 text-green-900' : 'border-red-700 text-red-900'}`}>
+              {notification.message}
+              {notification.type === 'error' && <p className="mt-2"><a href="mailto:reservations@riadalassalafes.com" className="underline">reservations@riadalassalafes.com</a></p>}
+            </div>
+          )}
         </div>
       </section>
 
-      {/* Toast */}
-      {notification && (
-        <div
-          className={`fixed bottom-5 right-5 px-6 py-3 rounded shadow-lg text-white ${
-            notification.type === "success" ? "bg-green-600" : "bg-red-600"
-          }`}
-        >
-          {notification.message}
-        </div>
-      )}
     </div>
   );
 };

@@ -90,6 +90,14 @@ const router = createBrowserRouter([
         element: <Offers />,
       },
       {
+        path: '/en/offers',
+        element: <Offers />,
+      },
+      {
+        path: '/en/offers/:id',
+        element: <DiscoverOffer />,
+      },
+      {
         path: '/offers/:id',
         element: <DiscoverOffer />,
       },
@@ -106,6 +114,5 @@ const router = createBrowserRouter([
 ]);
 
 export default router; 
-
 
 

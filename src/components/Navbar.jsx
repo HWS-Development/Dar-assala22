@@ -1,11 +1,14 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { getOffersLocalePath } from '../data/offersData';
 import { Menu, User, ChevronDown } from 'lucide-react';
 import clsx from 'clsx';
 
 const Navbar = () => {
   const { t, i18n } = useTranslation();
+  const location = useLocation();
+  const navigate = useNavigate();
   const [isHovered, setIsHovered] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isLanguageOpen, setIsLanguageOpen] = useState(false);
@@ -27,6 +30,8 @@ const Navbar = () => {
 
   const changeLanguage = (lng) => {
     i18n.changeLanguage(lng);
+    const translatedPath = getOffersLocalePath(location.pathname, lng);
+    if (translatedPath) navigate(translatedPath);
     setIsLanguageOpen(false);
   };
 
@@ -35,7 +40,7 @@ const Navbar = () => {
     { key: 'dining', href: '/dining', isRoute: true },
     { key: 'exploringMedina', href: '/exploring-medina', isRoute: true },
     { key: 'meetingsEvents', href: '/meetings-events', isRoute: true },
-    { key: 'offers', href: '/offers', isRoute: true },
+    { key: 'offers', href: i18n.language.startsWith('en') ? '/en/offers' : '/offers', isRoute: true },
     { key: 'experiences', href: '/experiences', isRoute: true },
     { key: 'gallery', href: '/gallery', isRoute: true },
     { key: 'contact', href: '/contact', isRoute: true },

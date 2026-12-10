@@ -717,9 +717,9 @@
         "subjectEmail": "Nouveau message depuis le site Riad Alassala",
         "sendButton": "ENVOYER LE MESSAGE",
         "success": "Message envoyé avec succès",
-        "successMessage": "Nous vous répondrons très bientôt",
+        "successMessage": "Votre message a été accepté par le service d’envoi. Notre équipe vous répondra dès que possible.",
         "error": "Erreur",
-        "errorMessage": "Une erreur est survenue, veuillez réessayer",
+        "errorMessage": "L’envoi n’a pas pu être confirmé. Votre message est conservé dans le formulaire. Veuillez réessayer ou nous contacter directement par e-mail.",
         "requiredFields": "Veuillez remplir les champs obligatoires",
         "invalidEmail": "Email invalide"
       },
@@ -1117,18 +1117,31 @@
       "description": "Découvrez nos offres exclusives au Riad Alassala Fès et profitez de séjours exceptionnels au cœur de la médina de Fès.\nConçues pour sublimer chaque instant, nos offres répondent à toutes vos envies : escapade romantique, séjour en famille ou moment de détente.\nVivez une hospitalité marocaine authentique alliant confort, charme et sérénité à Fès."
     },
     "featured": {
-      "badge": "Offre été",
-      "title": "Échappée Estivale à Fès",
-      "validity": "Édition estivale exclusive, valable jusqu’à fin août",
-      "link": "summer-offer",
+      "badge": "Soirée de Réveillon",
+      "title": "Célébrez le Nouvel An à Fès",
+      "description": "Une soirée de gala placée sous le signe de la gastronomie, du raffinement et de la convivialité, dans le cadre enchanteur du Riad Alassala.",
+      "imageAlt": "Le patio du Riad Alassala Fès décoré pour les fêtes, avec ses tables dressées et son sapin illuminé",
+      "validity": "Soirée exclusive • 31 décembre 2026",
+      "link": "new-years-eve",
       "items": [
-        "Hébergement en chambre ou suite confortable",
-        "Petit-déjeuner Fassi authentique",
-        "Dîner marocain sous les étoiles sur la terrasse panoramique"
+        "Cocktail pétillant de bienvenue",
+        "Menu gastronomique de fête",
+        "Douceurs de minuit",
+        "Animation DJ"
       ],
       "cta": "Découvrir cette offre"
     },
     "cards": [
+      {
+        "id": "summer-offer",
+        "title": "Échappée Estivale à Fès",
+        "items": [
+          "Hébergement en chambre ou suite confortable",
+          "Petit-déjeuner Fassi authentique",
+          "Dîner marocain sous les étoiles sur la terrasse panoramique"
+        ],
+        "cta": "Découvrir cette offre"
+      },
       {
         "id": "direct-booking",
         "title": "Offre Réservation Directe",
@@ -1148,6 +1161,80 @@
       "riadTitle": "Fès",
       "riadSubtitle": "Riad Aalassala Fès",
       "riadDescription": "Au cœur de la médina de Fès, le Riad Alassala Fès offre une escapade paisible et authentique. Alliant charme traditionnel, confort élégant et vues panoramiques sur la ville, il incarne l'art de vivre marocain raffiné."
+    },
+    "newYear": {
+      "presentation": {
+        "heroEyebrow": "31 décembre 2026 · Riad Alassala Fès",
+        "heroTitle": "Soirée de",
+        "heroAccent": "Réveillon",
+        "heroLead": "La gastronomie, le raffinement et la fête, réunis le temps d’une nuit.",
+        "exploreMenu": "Découvrir le menu de gala",
+        "dateLabel": "Une nuit à part",
+        "hoursLabel": "La soirée",
+        "breadcrumbLabel": "Fil d’Ariane",
+        "invitationEyebrow": "L’art de célébrer, à Fès",
+        "invitationTitle": "Une soirée à savourer.",
+        "invitationAccent": "Une année à célébrer.",
+        "menuEyebrow": "Cette offre comprend",
+        "menuLead": "De la première bouchée aux douceurs de minuit, une invitation à la fête.",
+        "yourChoice": "Au choix",
+        "midnightEyebrow": "Les premiers instants de 2027",
+        "reservationEyebrow": "Votre invitation au Réveillon",
+        "reservationTitle": "La nouvelle année",
+        "reservationAccent": "commence ici.",
+        "emailSubject": "Réservation — Soirée de Réveillon du 31 décembre 2026",
+        "emailNote": "Ce lien ouvre votre messagerie. Votre réservation reste à confirmer auprès du riad.",
+        "phoneCopy": {
+          "action": "Copier le numéro",
+          "pending": "Copie en cours…",
+          "success": "Numéro copié",
+          "error": "Copie indisponible. Sélectionnez le numéro pour le copier manuellement."
+        },
+        "quickReserve": "Réserver par e-mail"
+      },
+      "title": "Menu de Réveillon",
+      "subtitle": "Soirée de gala • Fête de fin d’année",
+      "intro": "Au cœur de Fès, célébrez le passage à la nouvelle année autour de saveurs raffinées et d’un art de recevoir empreint de tradition.",
+      "validity": "31 décembre 2026",
+      "imageAlt": "Tables de fête dans le patio du Riad Alassala Fès décoré pour le Réveillon",
+      "price": "750 MAD",
+      "priceUnit": "par personne",
+      "hours": "19 h 00 – 00 h 30",
+      "welcome": "Nous aurons le plaisir de vous accueillir pour célébrer ensemble cette soirée exceptionnelle.",
+      "reserveCta": "Réserver par e-mail",
+      "callCta": "Réserver par téléphone",
+      "reservationLabel": "Pour réserver",
+      "conditions": "Cette offre est disponible le 31 décembre 2026.\nUne réservation à l’avance est requise.",
+      "sections": [
+        { "title": "L’accueil", "items": [
+          { "text": "Cocktail pétillant des fêtes", "desc": "Citron frais, menthe, fleur d’oranger et grenadine, délicatement relevés d’une eau pétillante." }
+        ] },
+        { "title": "Les mises en bouche", "items": [
+          { "text": "Perle marine en verrine", "desc": "Crevettes délicates et avocat fondant." },
+          { "text": "Mini Chawarma du Chef", "desc": "Une bouchée orientale aux saveurs généreuses." },
+          { "text": "Œuf mimosa gourmand", "desc": "Crème de thon, éclats de câpres et touche de fraîcheur." }
+        ] },
+        { "title": "Les entrées — Au choix", "items": [
+          { "text": "Le Soleil d’Aubergine", "desc": "Aubergines fondantes gratinées au parmesan, aux accents méditerranéens." },
+          { "text": "Fraîcheur de la Mer & du Potager", "desc": "Quinoa délicat, avocat crémeux et saumon, dans une composition fraîche et raffinée." },
+          { "text": "Baba Ghanouj – Tradition orientale", "desc": "Aubergines grillées au feu, crème de tahini et citron, subtilement parfumées." }
+        ] },
+        { "title": "Les plats de fête — Au choix", "items": [
+          { "text": "Pastilla Royale aux Trésors de la Mer", "desc": "Feuilletage croustillant, généreuse garniture de fruits de mer et délicates notes parfumées." },
+          { "text": "Souris d’Agneau Confite à l’Orange", "desc": "Cuisson lente et fondante, sublimée par une sauce délicatement parfumée à l’orange." },
+          { "text": "Suprême de Pintade, Sauce Forestière", "desc": "Une sauce crémeuse aux champignons, aux saveurs boisées et généreuses." }
+        ] },
+        { "title": "Les douceurs de minuit — Au choix", "items": [
+          { "text": "Jawhara Signature", "desc": "Feuilles croustillantes, crème légère au mascarpone, pistache et délicat parfum de fleur d’oranger." },
+          { "text": "Macaron des Fêtes", "desc": "Macaron délicatement coloré, garni d’une crème onctueuse subtilement parfumée à la cannelle." },
+          { "text": "Pavlova Éclat de Fruits", "desc": "Meringue légère et croustillante, cœur fondant et assortiment de fruits frais." }
+        ] },
+        { "title": "Pour célébrer minuit", "items": [
+          { "text": "Gâteau spécial du réveillon du Nouvel An" },
+          { "text": "Animation DJ" },
+          { "text": "Thé et café au choix" }
+        ] }
+      ]
     },
     "summer": {
       "title": "Échappée Estivale à Fès",
@@ -1374,9 +1461,9 @@
       "submit": "Valider le formulaire",
       "subjectEmail": "Nouvelle demande de devis",
       "success": "Message envoyé avec succès",
-      "successMessage": "Nous vous répondrons très bientôt",
+      "successMessage": "Votre demande a été acceptée par le service d’envoi. Notre équipe vous répondra dès que possible.",
       "error": "Erreur",
-      "errorMessage": "Une erreur est survenue, veuillez réessayer",
+      "errorMessage": "L’envoi n’a pas pu être confirmé. Veuillez réessayer ou écrire à reservations@riadalassalafes.com.",
       "selectArrivalFirst": "Veuillez d'abord sélectionner une date d'arrivée",
       "requiredFields": "Veuillez remplir les champs obligatoires",
       "invalidEmail": "Email invalide"

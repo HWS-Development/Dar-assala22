@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
+import { submitContact } from '../utils/submitContact';
 
 const RequestQuotePageSection = () => {
   const { t } = useTranslation();
@@ -54,6 +55,7 @@ const RequestQuotePageSection = () => {
   // SUBMIT (EMAIL)
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (loading) return;
 
     // Validation
     if (!formData.lastName || !formData.firstName || !formData.email) {
@@ -77,20 +79,13 @@ const RequestQuotePageSection = () => {
     setLoading(true);
 
     try {
-      const response = await fetch(
-        "https://formsubmit.co/ajax/reservations@riadalassalafes.com",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json"
-          },
-          body: JSON.stringify({
+      await submitContact({
             _subject: t("requestQuote.form.subjectEmail"),
 
             Nom: formData.lastName,
             Prenom: formData.firstName,
             Email: formData.email,
+            _replyto: formData.email,
             Telephone: formData.phone,
             Adresse: formData.address,
             Ville: formData.city,
@@ -101,11 +96,8 @@ const RequestQuotePageSection = () => {
             Participants: formData.participants,
             Type_evenement: formData.eventType,
             Message: formData.comment,
-          })
-        }
-      );
+      });
 
-      if (response.ok) {
         setNotification({
           type: "success",
           message:  t("requestQuote.form.successMessage"),
@@ -128,9 +120,6 @@ const RequestQuotePageSection = () => {
           comment: ""
         });
 
-      } else {
-        throw new Error();
-      }
 
     } catch (error) {
       setNotification({

@@ -4,7 +4,7 @@ import { Star } from 'lucide-react';
 import BOOKINGBAR from '../components/BookingBar';
 import accommodationData from '../data/accommodationData';
 import experiencesHeroImages from "../data/experiencesHeroImages";
-import offersData from "../data/offersData";
+import offersData, { getOfferId, reveillonImageSet } from "../data/offersData";
 
 const Hero = () => {
   const { t, i18n } = useTranslation();
@@ -146,11 +146,13 @@ if (!currentConfig && location.pathname.startsWith("/experiences/")) {
 }
 
 // 👉 OFFERS DETAIL HERO
-if (!currentConfig && location.pathname.startsWith("/offers/")) {
-  const offerId = location.pathname.split("/offers/")[1]?.split("?")[0];
+if (!currentConfig && /^\/(en\/)?offers\//.test(location.pathname)) {
+  const offerId = getOfferId(location.pathname.replace(/\/+$/, '').split('/').pop());
   const offerDetail = offersData.details[offerId];
   currentConfig = {
     bg: offerDetail?.heroImage || '/images/herooffers.jpg',
+    responsiveImage: offerDetail?.responsiveImage,
+    imageAlt: offerDetail?.responsiveImage ? t('offers.newYear.imageAlt') : undefined,
     cover: true,
   };
 }
@@ -170,7 +172,12 @@ const pageConfig = {
       <div className="absolute inset-0">
          <img
           src={pageConfig.bg}
-          alt="Hero background"
+          srcSet={pageConfig.responsiveImage ? reveillonImageSet : undefined}
+          sizes={pageConfig.responsiveImage ? '100vw' : undefined}
+          width={pageConfig.responsiveImage ? 1672 : undefined}
+          height={pageConfig.responsiveImage ? 941 : undefined}
+          fetchPriority={pageConfig.responsiveImage ? 'high' : undefined}
+          alt={pageConfig.imageAlt || "Hero background"}
           className={`w-full h-full ${pageConfig.cover ? "object-cover" : ""}`}
           loading="eager"
         />

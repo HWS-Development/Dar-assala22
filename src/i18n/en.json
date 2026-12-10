@@ -697,9 +697,9 @@
         "message": "MESSAGE",
         "sendButton": "SEND MESSAGE",
         "success": "Your message has been sent successfully",
-        "successMessage": "Our team will get back to you as soon as possible",
+        "successMessage": "Your message has been accepted by the sending service. Our team will reply as soon as possible.",
         "error": "Something went wrong",
-        "errorMessage": "An error occurred. Please try again later",
+        "errorMessage": "Message delivery could not be confirmed. Your message remains in the form. Please try again or contact us directly by email.",
         "requiredFields": "Please fill in the required fields",
         "invalidEmail": "Invalid email address"
       },
@@ -1102,18 +1102,31 @@
       "description": "Discover our exclusive offers at Riad Alassala Fez and enjoy exceptional stays in the heart of the Medina of Fez.\nDesigned to enhance every moment, our offers cater to all your desires: romantic getaway, family stay, or relaxing escape.\nExperience authentic Moroccan hospitality combined with comfort, charm, and serenity in Fez."
     },
     "featured": {
-      "badge": "Summer Offer",
-      "title": "Summer Escape in Fès",
-      "validity": "Exclusive summer edition, available until the end of August",
-      "link": "summer-offer",
+      "badge": "New Year’s Eve Celebration",
+      "title": "Celebrate the New Year in Fès",
+      "description": "An evening of fine dining, elegance and conviviality in the enchanting setting of Riad Alassala.",
+      "imageAlt": "The patio at Riad Alassala Fès decorated for the festive season, with set tables and an illuminated Christmas tree",
+      "validity": "Exclusive evening • 31 December 2026",
+      "link": "new-years-eve",
       "items": [
-        "Accommodation in a comfortable room or suite",
-        "Authentic Fassi breakfast",
-        "Moroccan dinner under the stars on the panoramic terrace"
+        "Sparkling welcome cocktail",
+        "Festive gourmet menu",
+        "Midnight sweet treats",
+        "DJ entertainment"
       ],
       "cta": "Discover this offer"
     },
     "cards": [
+      {
+        "id": "summer-offer",
+        "title": "Summer Escape in Fès",
+        "items": [
+          "Accommodation in a comfortable room or suite",
+          "Authentic Fassi breakfast",
+          "Moroccan dinner under the stars on the panoramic terrace"
+        ],
+        "cta": "Discover this offer"
+      },
       {
         "id": "direct-booking",
         "title": "Direct Booking Offer",
@@ -1133,6 +1146,80 @@
       "riadTitle": "Fez",
       "riadSubtitle": "Riad Aalassala Fès",
       "riadDescription": "In the heart of the Medina of Fez, Riad Alassala Fez offers a peaceful and authentic escape. Blending traditional charm, elegant comfort, and panoramic city views, it embodies the refined art of Moroccan living."
+    },
+    "newYear": {
+      "presentation": {
+        "heroEyebrow": "31 December 2026 · Riad Alassala Fès",
+        "heroTitle": "New Year’s",
+        "heroAccent": "Eve in Fès",
+        "heroLead": "Fine dining, elegance and celebration, brought together for one special night.",
+        "exploreMenu": "Explore the gala menu",
+        "dateLabel": "One special night",
+        "hoursLabel": "The evening",
+        "breadcrumbLabel": "Breadcrumb",
+        "invitationEyebrow": "The art of celebration, in Fès",
+        "invitationTitle": "An evening to savour.",
+        "invitationAccent": "A new year to celebrate.",
+        "menuEyebrow": "This offer includes",
+        "menuLead": "From the first bite to midnight sweet treats, an invitation to celebrate.",
+        "yourChoice": "Your choice",
+        "midnightEyebrow": "The first moments of 2027",
+        "reservationEyebrow": "Your invitation to New Year’s Eve",
+        "reservationTitle": "The new year",
+        "reservationAccent": "begins here.",
+        "emailSubject": "Reservation — New Year’s Eve celebration on 31 December 2026",
+        "emailNote": "This link opens your email app. Your reservation must be confirmed by the riad.",
+        "phoneCopy": {
+          "action": "Copy number",
+          "pending": "Copying…",
+          "success": "Number copied",
+          "error": "Copy unavailable. Select the number to copy it manually."
+        },
+        "quickReserve": "Reserve by email"
+      },
+      "title": "New Year’s Eve Menu",
+      "subtitle": "Gala evening • End-of-year celebration",
+      "intro": "In the heart of Fès, welcome the New Year with refined flavours and an art of hospitality steeped in tradition.",
+      "validity": "31 December 2026",
+      "imageAlt": "Festive tables in the Riad Alassala Fès patio decorated for New Year’s Eve",
+      "price": "750 MAD",
+      "priceUnit": "per person",
+      "hours": "7:00 pm – 12:30 am",
+      "welcome": "We look forward to welcoming you to celebrate this exceptional evening together.",
+      "reserveCta": "Reserve by email",
+      "callCta": "Reserve by phone",
+      "reservationLabel": "For reservations",
+      "conditions": "This offer is available on December 31st, 2026.\nAdvance reservation is required.",
+      "sections": [
+        { "title": "The welcome", "items": [
+          { "text": "Festive sparkling cocktail", "desc": "Fresh lemon, mint, orange blossom and grenadine, delicately topped with sparkling water." }
+        ] },
+        { "title": "Amuse-bouches", "items": [
+          { "text": "Sea pearl verrine", "desc": "Delicate prawns and creamy avocado." },
+          { "text": "Chef’s mini shawarma", "desc": "A bite of generous Middle Eastern flavours." },
+          { "text": "Gourmet devilled egg", "desc": "Tuna cream, caper pieces and a touch of freshness." }
+        ] },
+        { "title": "Starters — Your choice", "items": [
+          { "text": "Aubergine Sunshine", "desc": "Tender aubergines gratinéed with Parmesan, with Mediterranean notes." },
+          { "text": "Freshness from Sea & Garden", "desc": "Delicate quinoa, creamy avocado and salmon in a fresh, refined composition." },
+          { "text": "Baba Ghanouj – Middle Eastern tradition", "desc": "Fire-grilled aubergines, tahini cream and lemon, subtly scented." }
+        ] },
+        { "title": "Festive main courses — Your choice", "items": [
+          { "text": "Royal Seafood Pastilla", "desc": "Crisp pastry, a generous seafood filling and delicate aromatic notes." },
+          { "text": "Slow-cooked lamb shank with orange", "desc": "Slow-cooked until tender, enhanced by a delicately orange-scented sauce." },
+          { "text": "Guinea fowl supreme with woodland mushroom sauce", "desc": "A creamy mushroom sauce with rich, earthy flavours." }
+        ] },
+        { "title": "Midnight sweet treats — Your choice", "items": [
+          { "text": "Signature Jawhara", "desc": "Crisp pastry sheets, light mascarpone cream, pistachio and a delicate orange blossom fragrance." },
+          { "text": "Festive macaron", "desc": "A delicately coloured macaron filled with a smooth cream subtly scented with cinnamon." },
+          { "text": "Fruit Celebration Pavlova", "desc": "Light, crisp meringue with a soft centre and an assortment of fresh fruit." }
+        ] },
+        { "title": "To celebrate midnight", "items": [
+          { "text": "Special New Year’s Eve cake" },
+          { "text": "DJ entertainment" },
+          { "text": "Your choice of tea or coffee" }
+        ] }
+      ]
     },
     "summer": {
       "title": "Summer Escape in Fès",
@@ -1359,9 +1446,9 @@
       "submit": "Submit form",
      "subjectEmail": "New quote request",
       "success": "Message sent successfully",
-      "successMessage": "We will get back to you very soon",
+      "successMessage": "Your request has been accepted by the sending service. Our team will reply as soon as possible.",
       "error": "Error",
-      "errorMessage": "An error occurred, please try again",
+      "errorMessage": "Delivery could not be confirmed. Please try again or email reservations@riadalassalafes.com.",
       "selectArrivalFirst": "Please select an arrival date first",
       "requiredFields": "Please fill in the required fields",
       "invalidEmail": "Invalid email address"

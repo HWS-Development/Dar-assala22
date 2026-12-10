@@ -1,10 +1,11 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
-import offersData from "../data/offersData";
+import offersData, { offerPaths } from "../data/offersData";
 
 const OffersPageSection = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const locale = i18n.language.startsWith('en') ? 'en' : 'fr';
 
   const featured = t("offers.featured", { returnObjects: true });
   const cards = t("offers.cards", { returnObjects: true });
@@ -14,7 +15,7 @@ const OffersPageSection = () => {
       <div className="max-w-[820px] mx-auto px-6">
 
         {/* ================= BREADCRUMB ================= */}
-        <div className="pt-8 pb-6">
+        <div className="pt-8 md:pt-16 pb-6">
           <nav className="flex items-center gap-2 text-sm text-gray-500">
             <Link to="/" className="hover:text-[#1a1a1a] transition-colors">
               {t("offers.breadcrumbs.home")}
@@ -43,14 +44,19 @@ const OffersPageSection = () => {
         </div>
 
         {/* ================= FEATURED – OFFER OF THE MOMENT ================= */}
-        <div className="flex flex-col md:flex-row bg-white rounded-lg overflow-hidden mb-14 shadow-[0_1px_6px_rgba(0,0,0,0.08)]">
+        <article className="flex flex-col md:flex-row bg-white rounded-lg overflow-hidden mb-14 shadow-[0_1px_6px_rgba(0,0,0,0.08)]">
 
           {/* Image */}
           <div className="md:w-[48%] flex-shrink-0">
             <img
               src={offersData.featured.listImage}
-              alt="Offer of the Moment"
-              className="w-full h-full object-cover min-h-[260px] md:min-h-[320px]"
+              srcSet={offersData.featured.imageSet}
+              sizes="(min-width: 820px) 371px, (min-width: 768px) 48vw, calc(100vw - 48px)"
+              width="705"
+              height="940"
+              fetchPriority="high"
+              alt={featured.imageAlt}
+              className="w-full h-[280px] md:h-full object-cover md:min-h-[320px]"
             />
           </div>
 
@@ -67,6 +73,10 @@ const OffersPageSection = () => {
 
             <p className="text-[#333] text-[15px] mb-5 leading-relaxed">
               {featured.title}
+            </p>
+
+            <p className="text-sm text-[#555] mb-5 leading-relaxed">
+              {featured.description}
             </p>
 
             {featured.validity && (
@@ -86,39 +96,43 @@ const OffersPageSection = () => {
 
             <div className="flex justify-center">
               <Link
-                to={`/offers/${featured.link}`}
-                className="px-7 py-2 text-sm border border-[#cda73c] rounded-full text-[#1a1a1a] hover:bg-[#fdf9ef] transition-colors"
+                to={offerPaths[offersData.featured.id][locale]}
+                className="inline-flex min-h-11 items-center justify-center px-7 py-2 text-sm border border-[#cda73c] rounded-full text-[#1a1a1a] hover:bg-[#fdf9ef] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
               >
                 {featured.cta}
               </Link>
             </div>
           </div>
-        </div>
+        </article>
 
         {/* ================= TWO-COLUMN GRID ================= */}
         <div className={`grid grid-cols-1 gap-10 ${cards.length > 1 ? "md:grid-cols-2" : "md:max-w-[390px] md:mx-auto"}`}>
           {cards.map((card) => {
             const offerItem = offersData.cards.find((o) => o.id === card.id);
             return (
-              <div key={card.id} className="flex flex-col">
+              <article key={card.id} className="flex flex-col">
 
                 {/* Image */}
                 <div className="overflow-hidden">
                   <img
                     src={offerItem?.listImage}
                     alt={card.title}
+                    loading="lazy"
+                    decoding="async"
+                    width="800"
+                    height="600"
                     className="w-full aspect-[4/3] object-cover"
                   />
                 </div>
 
                 {/* Text */}
                 <div className="pt-5 flex flex-col flex-1">
-                  <p
+                  <h2
                     className="text-[#666] font-bold text-[17px] mb-4 leading-snug"
                     style={{ fontFamily: "Georgia, serif" }}
                   >
                     {card.title}
-                  </p>
+                  </h2>
 
                   <ul className="space-y-2 mb-7 flex-1">
                     {card.items.map((item, i) => (
@@ -130,13 +144,13 @@ const OffersPageSection = () => {
                   </ul>
 
                   <Link
-                    to={`/offers/${card.id}`}
-                    className="w-full text-center px-4 py-2.5 text-sm border border-[#ccc] rounded-full text-[#1a1a1a] hover:bg-gray-50 transition-colors block"
+                    to={offerPaths[card.id][locale]}
+                    className="w-full min-h-11 text-center px-4 py-2.5 text-sm border border-[#ccc] rounded-full text-[#1a1a1a] hover:bg-gray-50 transition-colors block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
                   >
                     {card.cta}
                   </Link>
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>

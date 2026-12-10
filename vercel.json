@@ -1,9 +1,16 @@
 {
     "rewrites": [
+      { "source": "/offers", "destination": "/offers/index.html" },
+      { "source": "/en/offers", "destination": "/en/offers/index.html" },
+      { "source": "/offers/soiree-reveillon", "destination": "/offers/soiree-reveillon/index.html" },
+      { "source": "/en/offers/new-years-eve", "destination": "/en/offers/new-years-eve/index.html" },
+      { "source": "/offers/summer-offer", "destination": "/offers/summer-offer/index.html" },
+      { "source": "/en/offers/summer-escape", "destination": "/en/offers/summer-escape/index.html" },
+      { "source": "/offers/direct-booking", "destination": "/offers/direct-booking/index.html" },
+      { "source": "/en/offers/direct-booking", "destination": "/en/offers/direct-booking/index.html" },
       {
         "source": "/(.*)",
         "destination": "/index.html"
       }
     ]
   }
-  
