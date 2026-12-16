@@ -8,6 +8,7 @@ import ContactMapSection from '../components/ContactMapSection';
 import FAQSection from '../components/FAQSection';
 import SocialMediaSection from '../components/SocialMediaSection';
 import Footer from '../components/Footer';
+import HomepagePromo from '../components/HomepagePromo';
 const Home = () => {
   return (
     <div className="min-h-screen">
@@ -23,6 +24,7 @@ const Home = () => {
       
       <SocialMediaSection />
       <Footer />
+      <HomepagePromo />
     </div>
   );
 };

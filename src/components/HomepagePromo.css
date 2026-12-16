@@ -1,0 +1,87 @@
+/* Matched to the property's public HotelRunner promotion. The reference's
+   named webfonts are not loaded there: Georgia is its actual serif fallback. */
+.home-promo {
+  --promo-green: #174a2a;
+  --promo-gold: #c9a24f;
+  position: fixed;
+  inset: 0;
+  width: min(442px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100svh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: radial-gradient(circle at 50% 45%, #fcf6ec, #f6ebd9 70%, #f1e2c9);
+  color: var(--promo-green);
+  box-shadow: 0 10px 40px rgb(0 0 0 / 35%);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-variant-numeric: lining-nums;
+  text-align: center;
+  line-height: 1.2;
+}
+.home-promo::backdrop { background: rgb(0 0 0 / 55%); }
+.home-promo:not([open]) { display: none; }
+.home-promo[open] { animation: home-promo-enter 200ms ease-out; }
+.home-promo * { box-sizing: border-box; }
+.home-promo-sheet { position: relative; padding: 27px 16px 20px; }
+.home-promo-close {
+  position: absolute;
+  top: 2px;
+  right: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--promo-green);
+  font: 30px/1 Arial, sans-serif;
+  cursor: pointer;
+}
+.home-promo h2 { margin: 6px 24px 0; font: 700 28.6px/1.2 Georgia, serif; color: var(--promo-green); }
+.home-promo-divider { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 8px auto; }
+.home-promo-divider i { display: block; width: min(136.5px, 33%); height: 1.5px; background: linear-gradient(90deg, transparent, var(--promo-gold)); }
+.home-promo-divider i:last-child { background: linear-gradient(90deg, var(--promo-gold), transparent); }
+.home-promo-divider b { display: block; width: 8px; height: 8px; flex: 0 0 8px; transform: rotate(45deg); background: var(--promo-gold); }
+.home-promo-band { display: inline-block; max-width: 100%; margin: 0; padding: 5px 20px; border: 2px solid var(--promo-gold); border-radius: 40px; background: #17492b; color: #f8efe1; font-size: 15.6px; font-weight: 700; letter-spacing: 1.3px; line-height: 1.2; }
+.home-promo-enjoy { margin: 9px 0 0; font-size: 26px; font-weight: 700; letter-spacing: 3.9px; }
+.home-promo-discount { margin: 0; font-size: 72.8px; font-weight: 700; line-height: 1; letter-spacing: normal; white-space: nowrap; }
+.home-promo-description { margin: 5px auto 0; max-width: 355px; font-size: 14.3px; line-height: 1.4; color: #1d3d27; }
+.home-promo-description strong { font-weight: 700; }
+.home-promo-code { display: table; max-width: 100%; margin: 12px auto 0; padding: 7px 34px 9px; border: 2px solid var(--promo-gold); border-radius: 50px; background: #17492b; color: #f8efe1; }
+.home-promo-code em { display: block; font-size: 14.3px; line-height: 1.25; }
+.home-promo-code strong { display: block; font-size: 29.9px; font-weight: 600; letter-spacing: 1.95px; line-height: 1.15; user-select: text; }
+.home-promo-copy { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; margin: 4px 0 0; padding: 6px 14px; border: 0; background: transparent; color: var(--promo-green); font: 12px/1.4 Georgia, serif; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.home-promo-copy:disabled { cursor: wait; opacity: .65; }
+.home-promo-copy-status { min-height: 15px; margin: -2px 0 0; color: #1d3d27; font: 11px/1.4 Arial, sans-serif; }
+.home-promo-tagline { margin: 5px 0 0; font-size: 13px; font-style: italic; line-height: 1.4; }
+.home-promo button:focus-visible, .home-promo-reopen:focus-visible { outline: 3px solid var(--promo-gold, #c9a24f); outline-offset: -4px; }
+.home-promo-reopen { position: fixed; z-index: 45; right: env(safe-area-inset-right, 0px); top: 50%; transform: translateY(-50%); width: 48px; height: 56px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #c9a24f; border-right: 0; border-radius: 5px 0 0 5px; padding: 0; background: #17492b; color: #f8efe1; box-shadow: 0 3px 12px rgb(0 0 0 / 15%); cursor: pointer; transition: background 160ms ease; }
+.home-promo-reopen:hover { background: #24613b; }
+@media(max-width: 479px) {
+  .home-promo { width: calc(100% - 32px); }
+  .home-promo-sheet { padding: 31px 16px 19px; }
+  .home-promo h2 { margin: 6px 18px 0; font-size: clamp(23px, 6.25vw, 28.6px); }
+  .home-promo-band { font-size: clamp(10.5px, 3.5vw, 15.6px); letter-spacing: .8px; padding: 5px 13px; }
+  .home-promo-enjoy { font-size: clamp(20px, 6vw, 26px); letter-spacing: 2.6px; margin-top: 11px; }
+  .home-promo-discount { font-size: clamp(48px, 16vw, 72.8px); letter-spacing: -1.5px; }
+  .home-promo-description { font-size: 13px; line-height: 1.5; }
+  .home-promo-code { padding: 8px 24px 10px; margin-top: 13px; }
+  .home-promo-code em { font-size: 13px; }
+  .home-promo-code strong { font-size: clamp(24px, 7.5vw, 29.9px); letter-spacing: 1.5px; }
+  .home-promo-tagline { font-size: 12px; }
+  .home-promo-reopen { width: 44px; height: 52px; }
+}
+@media(max-height: 500px) {
+  .home-promo { max-height: calc(100svh - 20px); }
+  .home-promo-sheet { padding-top: 28px; }
+  .home-promo-close { position: sticky; float: right; top: 0; margin: -26px -13px -18px 0; border-radius: 50%; background: #f6ebd9; }
+}
+@media(prefers-reduced-motion: reduce) { .home-promo[open] { animation: none; } .home-promo-reopen { transition: none; } }
+@keyframes home-promo-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }

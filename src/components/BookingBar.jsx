@@ -15,6 +15,13 @@ const BookingBar = () => {
   const [isMobile, setIsMobile] = useState(false);
   const [step, setStep] = useState('start');
 
+  useEffect(() => {
+    const root = document.documentElement;
+    if (isDateOpen || isTravelersOpen) root.dataset.bookingOverlay = 'open';
+    else delete root.dataset.bookingOverlay;
+    return () => { delete root.dataset.bookingOverlay; };
+  }, [isDateOpen, isTravelersOpen]);
+
   const [selectionRange, setSelectionRange] = useState({
     startDate: null,
     endDate: null,

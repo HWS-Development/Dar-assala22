@@ -1092,6 +1092,22 @@
       }
     }
   },
+  "homePromo": {
+    "close": "Close offer",
+    "reopen": "Show the direct booking offer",
+    "badge": "EXCLUSIVE DIRECT OFFER",
+    "enjoy": "ENJOY",
+    "discount": "30% OFF!",
+    "descriptionStart": "Book your stay directly through our website and benefit from an exclusive ",
+    "percentage": "30%",
+    "descriptionEnd": " discount.",
+    "codeLabel": "Your promotional code:",
+    "copy": "Copy code",
+    "copying": "Copying…",
+    "copied": "Code copied",
+    "copyError": "Copy unavailable. Select PROMO2027 to copy it manually.",
+    "tagline": "Book directly. Save more. Experience Fès."
+  },
   "offers": {
     "breadcrumbs": {
       "home": "Home",

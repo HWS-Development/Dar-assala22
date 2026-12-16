@@ -1107,6 +1107,22 @@
       }
     }
   },
+  "homePromo": {
+    "close": "Fermer l’offre",
+    "reopen": "Afficher l’offre de réservation directe",
+    "badge": "OFFRE EXCLUSIVE EN DIRECT",
+    "enjoy": "PROFITEZ DE",
+    "discount": "−30 %",
+    "descriptionStart": "Réservez votre séjour directement sur notre site et bénéficiez d’une réduction exclusive de ",
+    "percentage": "30 %",
+    "descriptionEnd": ".",
+    "codeLabel": "Votre code promotionnel :",
+    "copy": "Copier le code",
+    "copying": "Copie en cours…",
+    "copied": "Code copié",
+    "copyError": "Copie indisponible. Sélectionnez PROMO2027 pour le copier manuellement.",
+    "tagline": "Réservez en direct. Économisez. Vivez Fès."
+  },
   "offers": {
     "breadcrumbs": {
       "home": "Accueil",

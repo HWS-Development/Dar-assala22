@@ -26,6 +26,10 @@ const Navbar = () => {
 
   useEffect(() => {
   document.body.style.overflow = isMobileMenuOpen ? "hidden" : "auto";
+  const root = document.documentElement;
+  if (isMobileMenuOpen) root.dataset.mobileNav = 'open';
+  else delete root.dataset.mobileNav;
+  return () => { delete root.dataset.mobileNav; };
   }, [isMobileMenuOpen]);
 
   const changeLanguage = (lng) => {
