@@ -116,11 +116,13 @@ const OffersPageSection = () => {
                 <div className="overflow-hidden">
                   <img
                     src={offerItem?.listImage}
-                    alt={card.title}
+                    srcSet={offerItem?.imageSet}
+                    sizes="(min-width: 820px) 366px, (min-width: 768px) calc((100vw - 88px) / 2), calc(100vw - 48px)"
+                    alt={offerItem?.imageAltKey ? t(offerItem.imageAltKey) : card.title}
                     loading="lazy"
                     decoding="async"
-                    width="800"
-                    height="600"
+                    width={offerItem?.imageWidth || 800}
+                    height={offerItem?.imageHeight || 600}
                     className="w-full aspect-[4/3] object-cover"
                   />
                 </div>

@@ -1269,6 +1269,7 @@
     },
     "direct": {
       "title": "Réservation Directe",
+      "imageAlt": "Salon du Riad Alassala Fès avec un canapé bleu et une armoire traditionnelle en bois",
       "intro": "Profitez d'un avantage exclusif en réservant directement votre séjour au Riad Alassala Fès. Bénéficiez du meilleur tarif garanti et d'une expérience soigneusement pensée au cœur de la médina de Fès.",
       "items": [
         { "text": "Hébergement en chambre ou suite" },

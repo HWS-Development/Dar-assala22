@@ -115,10 +115,10 @@ const DiscoverOfferPageSection = () => {
             {/* Image */}
             <img
               src={cardImage}
-              srcSet={offerConfig.responsiveImage ? reveillonImageSet : undefined}
+              srcSet={offerConfig.cardImageSet || (offerConfig.responsiveImage ? reveillonImageSet : undefined)}
               sizes="(min-width: 820px) 362px, (min-width: 768px) 45vw, calc(100vw - 48px)"
-              width="1672"
-              height="941"
+              width={offerConfig.cardImageWidth || 1672}
+              height={offerConfig.cardImageHeight || 941}
               loading="lazy"
               decoding="async"
               alt={offer.imageAlt || offer.title}

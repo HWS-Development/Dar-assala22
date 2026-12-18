@@ -1,3 +1,6 @@
+const directBookingImageSet = [480, 768, 1024]
+  .map(width => `/images/direct-booking-salon-${width}.webp ${width}w`).join(', ');
+
 const offersData = {
   // Featured "Offer of the Moment" on the list page
   featured: {
@@ -15,7 +18,11 @@ const offersData = {
     },
     {
       id: "direct-booking",
-      listImage: "/images/directbookingoffer.jpg",
+      listImage: "/images/direct-booking-salon-768.webp",
+      imageSet: directBookingImageSet,
+      imageWidth: 1587,
+      imageHeight: 886,
+      imageAltKey: "offers.direct.imageAlt",
     },
   ],
 
@@ -39,7 +46,10 @@ const offersData = {
     },
     "direct-booking": {
       heroImage: "/images/HEROPHOTO.jpg",
-      cardImage: "/images/directbookingoffer.jpg",
+      cardImage: "/images/direct-booking-salon-768.webp",
+      cardImageSet: directBookingImageSet,
+      cardImageWidth: 1587,
+      cardImageHeight: 886,
       hasDiscoverHotel: true,
       i18nKey: "direct",
     },

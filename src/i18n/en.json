@@ -1254,6 +1254,7 @@
     },
     "direct": {
       "title": "Direct Booking",
+      "imageAlt": "Riad Alassala Fès sitting area with a blue sofa and a traditional wooden wardrobe",
       "intro": "Enjoy an exclusive benefit by booking your stay directly at Riad Alassala Fez. Take advantage of the best guaranteed rate and a carefully crafted experience in the heart of the Medina of Fez.",
       "items": [
         { "text": "Accommodation in a room or suite" },
